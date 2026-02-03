@@ -37,13 +37,18 @@ export default function AuthCallback() {
         // Decode JWT token to get user info
         try {
           const payload = JSON.parse(atob(token.split('.')[1]));
+          console.log('JWT Payload:', payload);
+          
           const user = {
             id: payload.sub || payload.id,
             email: payload.email || payload.preferred_email,
-            firstName: payload.given_name || payload.first_name || 'User',
-            lastName: payload.family_name || payload.last_name || 'Name',
-            picture: payload.picture
+            firstName: payload.given_name || payload.first_name || payload.firstName || 'User',
+            lastName: payload.family_name || payload.last_name || payload.lastName || 'Name',
+            picture: payload.picture,
+            role: payload.role || 'USER'
           };
+          
+          console.log('Constructed user object:', user);
 
           // Store in localStorage
           localStorage.setItem('token', token);

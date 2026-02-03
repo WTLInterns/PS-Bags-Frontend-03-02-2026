@@ -44,20 +44,43 @@ const LoginForm = ({ isOpen, onClose, onLoginSuccess }: LoginFormProps) => {
       if (event.data.type === 'GOOGLE_AUTH_SUCCESS') {
         const { token, user } = event.data;
         
-        // Store in localStorage
-        localStorage.setItem('token', token);
-        localStorage.setItem('user', JSON.stringify(user));
-        
-        // Call onLoginSuccess if provided
-        if (onLoginSuccess) {
-          onLoginSuccess(user);
+        // Decode JWT to verify it contains correct user info
+        try {
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          console.log('JWT Payload:', payload);
+          console.log('User from callback:', user);
+          
+          // Ensure user object has all required fields
+          const completeUser = {
+            id: user.id || payload.sub || payload.id,
+            email: user.email || payload.email,
+            firstName: user.firstName || user.given_name || payload.given_name || 'User',
+            lastName: user.lastName || user.family_name || payload.family_name || 'Name',
+            token: token,
+            role: user.role || 'USER'
+          };
+          
+          console.log('Complete user object:', completeUser);
+          
+          // Store in localStorage
+          localStorage.setItem('token', token);
+          localStorage.setItem('user', JSON.stringify(completeUser));
+          
+          // Call onLoginSuccess if provided
+          if (onLoginSuccess) {
+            onLoginSuccess(completeUser);
+          }
+          
+          // Close modal
+          onClose();
+          
+          // Redirect to home page
+          window.location.href = 'http://localhost:3000';
+          
+        } catch (error) {
+          console.error('Error processing OAuth success:', error);
+          setError('Failed to process authentication');
         }
-        
-        // Close modal
-        onClose();
-        
-        // Redirect to home page
-        window.location.href = 'http://localhost:3000';
       }
       
       if (event.data.type === 'GOOGLE_AUTH_ERROR') {

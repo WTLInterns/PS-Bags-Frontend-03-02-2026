@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JWT Decoder</title>
+</head>
+<body>
+    <h1>JWT Token Decoder</h1>
+    <p>Copy your token from localStorage and paste it here:</p>
+    <input type="text" id="tokenInput" style="width: 500px; height: 30px;" placeholder="Paste JWT token here">
+    <button onclick="decodeToken()">Decode</button>
+    <pre id="output" style="background: #f0f0f0; padding: 10px; margin-top: 10px;"></pre>
+
+    <script>
+        function decodeToken() {
+            const token = document.getElementById('tokenInput').value;
+            if (!token) {
+                document.getElementById('output').textContent = 'Please enter a token';
+                return;
+            }
+
+            try {
+                const parts = token.split('.');
+                if (parts.length !== 3) {
+                    document.getElementById('output').textContent = 'Invalid JWT format - should have 3 parts';
+                    return;
+                }
+
+                const header = JSON.parse(atob(parts[0]));
+                const payload = JSON.parse(atob(parts[1]));
+                
+                const result = {
+                    header: header,
+                    payload: payload,
+                    signature: parts[2]
+                };
+
+                document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+            } catch (e) {
+                document.getElementById('output').textContent = 'Error decoding token: ' + e.message;
+            }
+        }
+    </script>
+</body>
+</html>

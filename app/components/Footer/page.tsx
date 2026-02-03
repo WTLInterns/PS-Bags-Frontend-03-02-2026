@@ -50,6 +50,7 @@ export default function Footer() {
                 type="email"
                 placeholder="abcd@gmail.com"
                 className="w-full border border-gray-300 rounded-md px-4 py-2 mb-3 text-sm focus:outline-none"
+                suppressHydrationWarning
               />
               <button className="w-full border border-[#6f5a46] rounded-md py-2 text-sm hover:bg-[#6f5a46] hover:text-white transition">
                 Sign Me Up!

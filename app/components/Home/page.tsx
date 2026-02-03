@@ -143,7 +143,9 @@ const Hero = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-                    {latestProducts.filter(product => product.category === 'shopRetail').slice(0, 3).map((product, index) => (
+                    {latestProducts.filter(product => product.category === 'shopRetail').slice(0, 3).map((product, index) => {
+                        console.log('Home page product:', product);
+                        return (
                         <Link key={product.id || index} href={`/product/${product.id}`}>
                             <div className="group relative cursor-pointer">
                                 <div className="relative overflow-hidden bg-white rounded-t-[150px]">
@@ -180,7 +182,8 @@ const Hero = () => {
                                 </div>
                             </div>
                         </Link>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
 

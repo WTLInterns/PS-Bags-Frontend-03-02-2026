@@ -199,44 +199,44 @@ const Navbar = () => {
               {/* User Dropdown */}
               {user && activeDropdown === 'user' && (
                 <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-[9999]">
-                  <div className="px-4 py-2 border-b border-gray-200 pointer-events-none">
+                  <div className="px-4 py-2 border-b border-gray-200">
                     <p className="text-sm font-medium text-gray-900">
                       {user.firstName} {user.lastName}
                     </p>
                     <p className="text-xs text-gray-500">{user.email}</p>
                   </div>
-                  <div 
+                  <button 
                     onClick={() => {
                       console.log('Desktop My Orders clicked');
                       setActiveDropdown(null);
                       router.push('/my-orders');
                     }}
-                    className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+                    className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors text-left"
                   >
                     <FiPackage className="mr-2" size={16} />
                     My Orders
-                  </div>
-                  <div 
+                  </button>
+                  <button 
                     onClick={() => {
                       console.log('Desktop Account Settings clicked');
                       setActiveDropdown(null);
                       router.push('/account-settings');
                     }}
-                    className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+                    className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors text-left"
                   >
                     <FiSettings className="mr-2" size={16} />
                     Account Settings
-                  </div>
-                  <div 
+                  </button>
+                  <button 
                     onClick={() => {
                       console.log('Desktop Sign Out clicked');
                       handleSignOut();
                     }}
-                    className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                    className="flex items-center w-full px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors text-left"
                   >
                     <FiLogOut className="mr-2" size={16} />
                     Sign Out
-                  </div>
+                  </button>
                 </div>
               )}
             </div>
