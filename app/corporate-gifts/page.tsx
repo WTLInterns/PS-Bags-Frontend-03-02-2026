@@ -97,22 +97,9 @@ export default function CorporateGifts() {
                   </button>
                 </div>
                 <div className="mt-4 text-center">
-                  <h3 className="text-lg font-medium text-gray-900 mb-2">
+                  <h3 className="text-lg font-medium text-gray-900">
                     {product.productName || "Corporate Gift"}
                   </h3>
-                  {product.price && (
-                    <div className="flex justify-center items-center mb-2">
-                      <span className="text-amber-600 font-bold text-lg">₹{product.price}</span>
-                      {product.originalPrice && (
-                        <span className="text-gray-500 line-through text-sm ml-2">₹{product.originalPrice}</span>
-                      )}
-                    </div>
-                  )}
-                  {product.discount && (
-                    <div className="flex justify-center items-center mb-2">
-                      <span className="text-green-600 font-semibold text-sm">{product.discount}% OFF</span>
-                    </div>
-                  )}
                 </div>
               </div>
             </Link>
@@ -166,22 +153,9 @@ export default function CorporateGifts() {
                       </div>
                     </div>
                     <div className="p-3 bg-white">
-                      <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                      <h4 className="text-sm font-semibold text-gray-900">
                         {product.productName || `Product ${index + 1}`}
                       </h4>
-                      {product.price && (
-                        <div className="flex justify-center items-center mb-1">
-                          <span className="text-amber-600 font-bold text-sm">₹{product.price}</span>
-                          {product.originalPrice && (
-                            <span className="text-gray-500 line-through text-xs ml-2">₹{product.originalPrice}</span>
-                          )}
-                        </div>
-                      )}
-                      {product.discount && (
-                        <div className="flex justify-center items-center mb-1">
-                          <span className="text-green-600 font-semibold text-xs">{product.discount}% OFF</span>
-                        </div>
-                      )}
                     </div>
                   </div>
                 </Link>

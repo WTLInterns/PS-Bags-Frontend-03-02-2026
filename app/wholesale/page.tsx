@@ -29,9 +29,18 @@ export default function Wholesale() {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('/api/proxy/public/getProductByCategory?category=WholeSale');
+      // Try with different case variations of 'wholesale'
+      const response = await fetch('/api/proxy/public/getProductByCategory?category=wholesale');
       const data = await response.json();
-      setProducts(data);
+      
+      // If no results, try with different case
+      if (!data || data.length === 0) {
+        const altResponse = await fetch('/api/proxy/public/getProductByCategory?category=WholeSale');
+        const altData = await altResponse.json();
+        setProducts(altData);
+      } else {
+        setProducts(data);
+      }
     } catch (error) {
       console.error('Error fetching wholesale products:', error);
     } finally {
@@ -79,7 +88,7 @@ export default function Wholesale() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {latestProducts.filter(product => product.category === 'WholeSale').slice(0, 3).map((product, index) => (
+          {latestProducts.filter(product => product.category && product.category.toLowerCase() === 'wholesale').slice(0, 3).map((product, index) => (
             <Link key={product.id || index} href={`/product/${product.id}`}>
               <div className="group relative cursor-pointer">
                 <div className="relative overflow-hidden bg-white rounded-t-[150px]">
@@ -97,22 +106,9 @@ export default function Wholesale() {
                   </button>
                 </div>
                 <div className="mt-4 text-center">
-                  <h3 className="text-lg font-medium text-gray-900 mb-2">
+                  <h3 className="text-lg font-medium text-gray-900">
                     {product.productName || "Wholesale Product"}
                   </h3>
-                  {product.price && (
-                    <div className="flex justify-center items-center mb-2">
-                      <span className="text-amber-600 font-bold text-lg">₹{product.price}</span>
-                      {product.originalPrice && (
-                        <span className="text-gray-500 line-through text-sm ml-2">₹{product.originalPrice}</span>
-                      )}
-                    </div>
-                  )}
-                  {product.discount && (
-                    <div className="flex justify-center items-center mb-2">
-                      <span className="text-green-600 font-semibold text-sm">{product.discount}% OFF</span>
-                    </div>
-                  )}
                 </div>
               </div>
             </Link>
@@ -157,30 +153,15 @@ export default function Wholesale() {
                         <h3 className="text-white text-sm font-bold mb-1 drop-shadow-lg">
                           {product.productName || `Product ${index + 1}`}
                         </h3>
-                        {product.price && (
-                          <button className="bg-black text-white px-4 py-1 text-xs font-medium transition-all transform hover:scale-105 hover:bg-amber-600 mx-auto w-20">
-                            ₹{product.price}
-                          </button>
-                        )}
+                        <button className="bg-black text-white px-4 py-1 text-xs font-medium transition-all transform hover:scale-105 hover:bg-amber-600 mx-auto">
+                          VIEW
+                        </button>
                       </div>
                     </div>
                     <div className="p-3 bg-white">
-                      <h4 className="text-sm font-semibold text-gray-900 mb-1">
+                      <h4 className="text-sm font-semibold text-gray-900">
                         {product.productName || `Product ${index + 1}`}
                       </h4>
-                      {product.price && (
-                        <div className="flex justify-center items-center mb-1">
-                          <span className="text-amber-600 font-bold text-sm">₹{product.price}</span>
-                          {product.originalPrice && (
-                            <span className="text-gray-500 line-through text-xs ml-2">₹{product.originalPrice}</span>
-                          )}
-                        </div>
-                      )}
-                      {product.discount && (
-                        <div className="flex justify-center items-center mb-1">
-                          <span className="text-green-600 font-semibold text-xs">{product.discount}% OFF</span>
-                        </div>
-                      )}
                     </div>
                   </div>
                 </Link>
